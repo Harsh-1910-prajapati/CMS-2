@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Faculty</h2>
+
+{% if session.role == 'admin' %}
+<div class="panel">
+    <h3>{{ 'Edit faculty' if edit_faculty else 'Add faculty' }}</h3>
+    <form method="post" class="form-row"
+          action="{{ url_for('faculty_edit', fid=edit_faculty.id) if edit_faculty else url_for('faculty_add') }}">
+        <input type="text" name="name" placeholder="Full name" required value="{{ edit_faculty.name if edit_faculty else '' }}">
+        <input type="email" name="email" placeholder="Email" value="{{ edit_faculty.email if edit_faculty else '' }}">
+        <input type="text" name="phone" placeholder="Phone" value="{{ edit_faculty.phone if edit_faculty else '' }}">
+        <select name="dept_id" required>
+            {% for d in depts %}
+            <option value="{{ d.id }}" {% if edit_faculty and edit_faculty.dept_id == d.id %}selected{% endif %}>{{ d.name }}</option>
+            {% endfor %}
+        </select>
+        <input type="text" name="designation" placeholder="Designation" value="{{ edit_faculty.designation if edit_faculty else '' }}">
+        <button class="btn" type="submit">Save</button>
+        {% if edit_faculty %}<a class="btn light" href="{{ url_for('faculty') }}">Cancel</a>{% endif %}
+    </form>
+</div>
+{% endif %}
+
+<div class="panel">
+    <div class="panel-head">
+        <h3>Faculty list</h3>
+        <input class="table-search" data-table="facultyTable" placeholder="Search faculty...">
+    </div>
+    <div class="table-wrap">
+        <table id="facultyTable">
+            <thead>
+                <tr><th>Name</th><th>Department</th><th>Designation</th><th>Email</th><th>Phone</th>{% if session.role == 'admin' %}<th>Action</th>{% endif %}</tr>
+            </thead>
+            <tbody>
+                {% for f in faculty %}
+                <tr>
+                    <td>{{ f.name }}</td>
+                    <td>{{ f.dept_name or '-' }}</td>
+                    <td>{{ f.designation }}</td>
+                    <td>{{ f.email }}</td>
+                    <td>{{ f.phone }}</td>
+                    {% if session.role == 'admin' %}
+                    <td class="actions">
+                        <a class="btn small" href="{{ url_for('faculty_edit', fid=f.id) }}">Edit</a>
+                        <a class="btn small danger delete-link" href="{{ url_for('faculty_delete', fid=f.id) }}">Delete</a>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

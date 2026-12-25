@@ -1,0 +1,468 @@
+/* College ERP - one simple stylesheet */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #1f2937;
+    background: #f4f7fb;
+}
+
+a {
+    color: #1e5aa8;
+    text-decoration: none;
+}
+
+/* ---------- layout ---------- */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 230px;
+    background: linear-gradient(180deg, #173a66, #1e5aa8);
+    color: #ffffff;
+    overflow-y: auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.logo-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1e5aa8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0 20px;
+}
+
+.menu a {
+    color: #dce7f7;
+    padding: 9px 18px;
+    border-left: 3px solid transparent;
+}
+
+.menu a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-left-color: #ffffff;
+    color: #ffffff;
+}
+
+.menu .logout-link {
+    margin-top: 8px;
+    color: #ffd5d5;
+}
+
+.main {
+    margin-left: 230px;
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 22px;
+    background: #ffffff;
+    border-bottom: 1px solid #dbe3ee;
+}
+
+.role-tag {
+    background: #eaf1fb;
+    color: #1e5aa8;
+    padding: 2px 8px;
+    margin-left: 6px;
+    border-radius: 10px;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.content {
+    padding: 22px;
+}
+
+/* ---------- headings ---------- */
+h2 {
+    font-size: 22px;
+    color: #173a66;
+    margin-bottom: 14px;
+}
+
+h3 {
+    font-size: 15px;
+    color: #173a66;
+    margin-bottom: 10px;
+}
+
+h4 {
+    font-size: 14px;
+}
+
+.welcome {
+    margin-bottom: 16px;
+    color: #4b5563;
+}
+
+/* ---------- cards ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #dbe3ee;
+    border-left: 4px solid #1e5aa8;
+    border-radius: 6px;
+    padding: 14px;
+}
+
+.card span {
+    display: block;
+    color: #6b7280;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.card h3 {
+    font-size: 24px;
+    color: #1e5aa8;
+    margin: 0;
+}
+
+/* ---------- panels ---------- */
+.panel {
+    background: #ffffff;
+    border: 1px solid #dbe3ee;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 18px;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.panel-head h3 {
+    margin: 0;
+}
+
+/* ---------- tables ---------- */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e5eaf2;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: #eef4fc;
+    color: #173a66;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background: #f7faff;
+}
+
+.actions {
+    white-space: nowrap;
+}
+
+/* ---------- forms ---------- */
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+input,
+select {
+    padding: 8px 10px;
+    border: 1px solid #c9d5e6;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #1f2937;
+    min-width: 140px;
+    font-size: 13px;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #cfe0f7;
+    border-color: #1e5aa8;
+}
+
+.btn {
+    display: inline-block;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    background: #1e5aa8;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #173a66;
+}
+
+.btn.small {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+.btn.light {
+    background: #e8eef9;
+    color: #1e5aa8;
+}
+
+.btn.danger {
+    background: #d9534f;
+}
+
+.btn.danger:hover {
+    background: #b93b37;
+}
+
+.btn.full {
+    width: 100%;
+    margin-top: 14px;
+}
+
+.inline-form {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.inline-form input {
+    width: 150px;
+    min-width: 100px;
+    padding: 4px 6px;
+}
+
+.table-search {
+    width: 200px;
+    min-width: 140px;
+}
+
+/* ---------- flash message ---------- */
+.flash {
+    background: #e6f4ea;
+    border: 1px solid #b7dfc2;
+    color: #256029;
+    padding: 10px 14px;
+    border-radius: 5px;
+    margin-bottom: 14px;
+}
+
+/* ---------- badges ---------- */
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    text-transform: capitalize;
+    background: #e5eaf2;
+    color: #374151;
+}
+
+.badge.present {
+    background: #dff3e5;
+    color: #1f7a3f;
+}
+
+.badge.absent {
+    background: #fde4e3;
+    color: #b93b37;
+}
+
+.badge.late {
+    background: #fff0d6;
+    color: #a46400;
+}
+
+/* ---------- attendance bar ---------- */
+.bar {
+    height: 10px;
+    background: #e3ebf7;
+    border-radius: 6px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: #1e5aa8;
+    border-radius: 6px;
+}
+
+.small-bar {
+    display: inline-block;
+    width: 110px;
+    margin: 0 6px 0 0;
+    vertical-align: middle;
+}
+
+.big-number {
+    font-size: 34px;
+    font-weight: bold;
+    color: #1e5aa8;
+}
+
+/* ---------- notice cards ---------- */
+.notice {
+    background: #ffffff;
+    border: 1px solid #dbe3ee;
+    border-left: 4px solid #1e5aa8;
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.notice-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.notice p {
+    color: #4b5563;
+    margin-bottom: 8px;
+}
+
+/* ---------- login page ---------- */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #173a66, #2a6dc4);
+    padding: 20px;
+}
+
+.login-box {
+    width: 360px;
+    max-width: 100%;
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    text-align: center;
+}
+
+.login-logo {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: #1e5aa8;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-box h1 {
+    font-size: 22px;
+    color: #173a66;
+    margin-bottom: 4px;
+}
+
+.login-box label {
+    display: block;
+    text-align: left;
+    margin-top: 14px;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: #374151;
+}
+
+.login-box input {
+    width: 100%;
+}
+
+/* ---------- small helpers ---------- */
+.muted {
+    color: #6b7280;
+}
+
+.small-text {
+    font-size: 12px;
+    margin-top: 14px;
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 850px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 6px;
+    }
+
+    .menu a {
+        padding: 7px 10px;
+        border-left: none;
+        font-size: 13px;
+    }
+
+    .content {
+        padding: 14px;
+    }
+}

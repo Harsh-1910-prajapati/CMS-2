@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+
+{% if session.role == 'admin' %}
+<p class="welcome">Welcome Admin! Here is the overall college summary.</p>
+{% elif session.role == 'faculty' %}
+<p class="welcome">Welcome {{ session.name }}! Check attendance and your timetable here.</p>
+{% else %}
+<p class="welcome">Welcome {{ session.name }}! Here is your college summary.</p>
+{% endif %}
+
+<div class="cards">
+    <div class="card">
+        <span>Total Students</span>
+        <h3>{{ total_students }}</h3>
+    </div>
+    <div class="card">
+        <span>Total Faculty</span>
+        <h3>{{ total_faculty }}</h3>
+    </div>
+    <div class="card">
+        <span>Total Courses</span>
+        <h3>{{ total_courses }}</h3>
+    </div>
+    <div class="card">
+        <span>Pending Fees</span>
+        <h3>{{ pending_fees }}</h3>
+    </div>
+</div>
+
+{% if extra %}
+<div class="cards">
+    <div class="card">
+        <span>My Attendance</span>
+        <h3>{{ extra.attendance }}%</h3>
+    </div>
+    <div class="card">
+        <span>Fee Balance</span>
+        <h3>Rs. {{ "%.0f"|format(extra.balance) }}</h3>
+    </div>
+</div>
+{% endif %}
+
+<div class="panel">
+    <h3>Recent activity</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>#</th><th>Activity</th><th>Time</th></tr>
+            </thead>
+            <tbody>
+                {% for a in activities %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ a.message }}</td>
+                    <td>{{ a.activity_time.strftime('%d-%m-%Y %H:%M') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

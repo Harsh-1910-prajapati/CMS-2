@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reports</h2>
+
+<div class="panel">
+    <div class="panel-head">
+        <h3>Student list</h3>
+        <input class="table-search" data-table="reportStudentTable" placeholder="Search student...">
+    </div>
+    <div class="table-wrap">
+        <table id="reportStudentTable">
+            <thead><tr><th>Roll No</th><th>Name</th><th>Department</th><th>Semester</th></tr></thead>
+            <tbody>
+                {% for s in students %}
+                <tr><td>{{ s.roll_no }}</td><td>{{ s.name }}</td><td>{{ s.dept_name or '-' }}</td><td>{{ s.semester }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Attendance summary</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Roll No</th><th>Name</th><th>Total Classes</th><th>Attended</th><th>Percentage</th></tr></thead>
+            <tbody>
+                {% for r in attendance %}
+                <tr>
+                    <td>{{ r.roll_no }}</td>
+                    <td>{{ r.name }}</td>
+                    <td>{{ r.total or 0 }}</td>
+                    <td>{{ r.attended or 0 }}</td>
+                    <td>
+                        <div class="bar small-bar"><div class="bar-fill" style="width: {{ r.percent }}%"></div></div>
+                        {{ r.percent }}%
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Fees collected: Rs. {{ "%.0f"|format(collected) }}</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Roll No</th><th>Name</th><th>Total</th><th>Paid</th><th>Balance</th></tr></thead>
+            <tbody>
+                {% for f in fees %}
+                <tr>
+                    <td>{{ f.roll_no }}</td>
+                    <td>{{ f.name }}</td>
+                    <td>Rs. {{ "%.0f"|format(f.total_amount) }}</td>
+                    <td>Rs. {{ "%.0f"|format(f.paid_amount) }}</td>
+                    <td>Rs. {{ "%.0f"|format(f.balance) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

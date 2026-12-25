@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Attendance</h2>
+
+{% if session.role == 'student' %}
+<div class="panel">
+    <h3>My attendance</h3>
+    <p class="big-number">{{ percent }}%</p>
+    <div class="bar"><div class="bar-fill" style="width: {{ percent }}%"></div></div>
+    <p class="muted">Attended {{ attended }} out of {{ total }} classes (present + late).</p>
+</div>
+<div class="panel">
+    <h3>My attendance records</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Date</th><th>Subject</th><th>Status</th><th>Marked by</th></tr></thead>
+            <tbody>
+                {% for r in records %}
+                <tr>
+                    <td>{{ r.att_date.strftime('%d-%m-%Y') }}</td>
+                    <td>{{ r.subject_name }}</td>
+                    <td><span class="badge {{ r.status }}">{{ r.status }}</span></td>
+                    <td>{{ r.marked_by }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="panel">
+    <h3>Mark attendance</h3>
+    <form method="post" action="{{ url_for('attendance_mark') }}" class="form-row">
+        <select name="student_id" required>
+            {% for s in students %}<option value="{{ s.id }}">{{ s.roll_no }} - {{ s.name }}</option>{% endfor %}
+        </select>
+        <select name="subject_id" required>
+            {% for sub in subjects %}<option value="{{ sub.id }}">{{ sub.name }}</option>{% endfor %}
+        </select>
+        <input type="date" name="att_date" value="{{ today }}" required>
+        <select name="status" required>
+            <option value="present">Present</option>
+            <option value="absent">Absent</option>
+            <option value="late">Late</option>
+        </select>
+        <button class="btn">Mark</button>
+    </form>
+</div>
+
+<div class="panel">
+    <h3>Recent attendance</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Date</th><th>Student</th><th>Subject</th><th>Status</th><th>Marked by</th></tr></thead>
+            <tbody>
+                {% for r in records %}
+                <tr>
+                    <td>{{ r.att_date.strftime('%d-%m-%Y') }}</td>
+                    <td>{{ r.roll_no }} - {{ r.student_name }}</td>
+                    <td>{{ r.subject_name }}</td>
+                    <td><span class="badge {{ r.status }}">{{ r.status }}</span></td>
+                    <td>{{ r.marked_by }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

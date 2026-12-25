@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Complaints</h2>
+
+{% if session.role == 'student' %}
+<div class="panel">
+    <h3>Submit a complaint</h3>
+    <form method="post" class="form-row">
+        <input type="text" name="subject" placeholder="Complaint subject" required>
+        <input type="text" name="message" placeholder="Describe your problem" required>
+        <button class="btn">Submit</button>
+    </form>
+</div>
+{% endif %}
+
+<div class="panel">
+    <h3>{{ 'My complaints' if session.role == 'student' else 'Student complaints' }}</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>{% if session.role != 'student' %}<th>Student</th>{% endif %}<th>Subject</th><th>Message</th><th>Reply</th><th>Status</th>{% if session.role == 'admin' %}<th>Action</th>{% endif %}</tr>
+            </thead>
+            <tbody>
+                {% for c in complaints %}
+                <tr>
+                    {% if session.role != 'student' %}<td>{{ c.roll_no }} - {{ c.student_name }}</td>{% endif %}
+                    <td>{{ c.subject }}</td>
+                    <td>{{ c.message }}</td>
+                    <td>{{ c.reply or '-' }}</td>
+                    <td><span class="badge {{ 'present' if c.status == 'closed' else 'absent' }}">{{ c.status }}</span></td>
+                    {% if session.role == 'admin' %}
+                    <td>
+                        {% if c.status == 'open' %}
+                        <form method="post" action="{{ url_for('complaint_reply', cid=c.id) }}" class="inline-form">
+                            <input type="text" name="reply" placeholder="Reply" required>
+                            <button class="btn small">Send</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

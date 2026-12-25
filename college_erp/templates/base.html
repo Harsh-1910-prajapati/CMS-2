@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ college.college_name if college else 'College ERP' }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">G</span>
+            {{ college.college_name if college else 'College ERP' }}
+        </div>
+        <nav class="menu">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('students') }}">Students</a>
+            <a href="{{ url_for('faculty') }}">Faculty</a>
+            <a href="{{ url_for('departments') }}">Departments</a>
+            <a href="{{ url_for('courses') }}">Courses &amp; Subjects</a>
+            <a href="{{ url_for('attendance') }}">Attendance</a>
+            <a href="{{ url_for('exams') }}">Examinations</a>
+            <a href="{{ url_for('fees') }}">Fees &amp; Payments</a>
+            <a href="{{ url_for('timetable') }}">Timetable</a>
+            <a href="{{ url_for('notices') }}">Notices</a>
+            <a href="{{ url_for('events') }}">Events</a>
+            <a href="{{ url_for('library') }}">Library</a>
+            <a href="{{ url_for('complaints') }}">Complaints</a>
+            <a href="{{ url_for('reports') }}">Reports</a>
+            <a href="{{ url_for('settings') }}">Settings</a>
+            <a class="logout-link" href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </aside>
+    <div class="main">
+        <header class="topbar">
+            <span>{{ college.academic_year if college else '' }}</span>
+            <span>
+                <a href="{{ url_for('profile') }}">{{ session.name }}</a>
+                <span class="role-tag">{{ session.role }}</span>
+            </span>
+        </header>
+        <div class="content">
+            {% with msgs = get_flashed_messages() %}
+                {% if msgs %}<div class="flash">{{ msgs[0] }}</div>{% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

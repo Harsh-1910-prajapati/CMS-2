@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Timetable</h2>
+
+{% if session.role == 'admin' %}
+<div class="panel">
+    <h3>Add class to timetable</h3>
+    <form method="post" action="{{ url_for('timetable_add') }}" class="form-row">
+        <select name="course_id" required>
+            {% for c in courses %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+        </select>
+        <select name="subject_id" required>
+            {% for sub in subjects %}<option value="{{ sub.id }}">{{ sub.name }}</option>{% endfor %}
+        </select>
+        <select name="day_name" required>
+            <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+            <option>Thursday</option><option>Friday</option><option>Saturday</option>
+        </select>
+        <input type="time" name="start_time" value="09:00" required>
+        <input type="time" name="end_time" value="10:00" required>
+        <input type="text" name="room" placeholder="Room" required>
+        <select name="faculty_id" required>
+            {% for f in faculty %}<option value="{{ f.id }}">{{ f.name }}</option>{% endfor %}
+        </select>
+        <button class="btn">Add class</button>
+    </form>
+</div>
+{% endif %}
+
+<div class="panel">
+    <h3>Weekly timetable</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Day</th><th>Time</th><th>Course</th><th>Subject</th><th>Faculty</th><th>Room</th>{% if session.role == 'admin' %}<th>Action</th>{% endif %}</tr></thead>
+            <tbody>
+                {% for t in slots %}
+                <tr>
+                    <td>{{ t.day_name }}</td>
+                    <td>{{ t.start_time }} - {{ t.end_time }}</td>
+                    <td>{{ t.course_name or '-' }}</td>
+                    <td>{{ t.subject_name or '-' }}</td>
+                    <td>{{ t.faculty_name or '-' }}</td>
+                    <td>{{ t.room }}</td>
+                    {% if session.role == 'admin' %}
+                    <td class="actions"><a class="btn small danger delete-link" href="{{ url_for('timetable_delete', tid=t.id) }}">Delete</a></td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Examinations</h2>
+
+{% if session.role == 'student' %}
+<div class="panel">
+    <h3>My results</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Exam</th><th>Subject</th><th>Marks</th><th>Grade</th></tr></thead>
+            <tbody>
+                {% for r in my_results %}
+                <tr>
+                    <td>{{ r.exam_name }}</td>
+                    <td>{{ r.subject_name }}</td>
+                    <td>{{ r.marks }} / {{ r.max_marks }}</td>
+                    <td><span class="badge present">{{ r.grade }}</span></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="4">No results yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+
+{% if session.role == 'admin' %}
+<div class="panel">
+    <h3>Add exam</h3>
+    <form method="post" action="{{ url_for('exam_add') }}" class="form-row">
+        <input type="text" name="name" placeholder="Exam name" required>
+        <select name="subject_id" required>
+            {% for sub in subjects %}<option value="{{ sub.id }}">{{ sub.name }}</option>{% endfor %}
+        </select>
+        <input type="date" name="exam_date" required>
+        <input type="number" name="max_marks" placeholder="Max marks" value="100" required>
+        <button class="btn">Add exam</button>
+    </form>
+</div>
+
+<div class="panel">
+    <h3>Enter result</h3>
+    <form method="post" action="{{ url_for('result_add') }}" class="form-row">
+        <select name="exam_id" required>
+            {% for e in all_exams %}<option value="{{ e.id }}">{{ e.name }}</option>{% endfor %}
+        </select>
+        <select name="student_id" required>
+            {% for s in students %}<option value="{{ s.id }}">{{ s.roll_no }} - {{ s.name }}</option>{% endfor %}
+        </select>
+        <input type="number" name="marks" placeholder="Marks" required>
+        <input type="text" name="grade" placeholder="Grade" required>
+        <button class="btn">Save result</button>
+    </form>
+</div>
+{% endif %}
+
+<div class="panel">
+    <h3>Exam list</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Exam</th><th>Subject</th><th>Date</th><th>Max marks</th></tr></thead>
+            <tbody>
+                {% for e in all_exams %}
+                <tr>
+                    <td>{{ e.name }}</td>
+                    <td>{{ e.subject_name }}</td>
+                    <td>{{ e.exam_date.strftime('%d-%m-%Y') }}</td>
+                    <td>{{ e.max_marks }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Recent results</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Student</th><th>Exam</th><th>Marks</th><th>Grade</th></tr></thead>
+            <tbody>
+                {% for r in all_results %}
+                <tr>
+                    <td>{{ r.student_name }}</td>
+                    <td>{{ r.exam_name }}</td>
+                    <td>{{ r.marks }}</td>
+                    <td>{{ r.grade }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

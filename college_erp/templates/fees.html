@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Fees &amp; Payments</h2>
+
+{% if session.role == 'student' %}
+<div class="panel">
+    <h3>My fee details</h3>
+    {% if my_fees %}
+    <div class="cards">
+        <div class="card"><span>Total Fees</span><h3>Rs. {{ "%.0f"|format(my_fees.total_amount) }}</h3></div>
+        <div class="card"><span>Paid</span><h3>Rs. {{ "%.0f"|format(my_fees.paid_amount) }}</h3></div>
+        <div class="card"><span>Balance</span><h3>Rs. {{ "%.0f"|format(my_fees.total_amount - my_fees.paid_amount) }}</h3></div>
+    </div>
+    <p>
+        Status:
+        {% if my_fees.paid_amount >= my_fees.total_amount %}
+        <span class="badge present">Paid</span>
+        {% else %}
+        <span class="badge absent">Pending</span>
+        {% endif %}
+    </p>
+    {% else %}
+    <p>No fee record found. Please contact the office.</p>
+    {% endif %}
+</div>
+{% else %}
+
+{% if session.role == 'admin' %}
+<div class="panel">
+    <h3>Record a payment</h3>
+    <form method="post" action="{{ url_for('fee_pay') }}" class="form-row">
+        <select name="student_id" required>
+            {% for s in students %}<option value="{{ s.id }}">{{ s.roll_no }} - {{ s.name }}</option>{% endfor %}
+        </select>
+        <input type="number" name="amount" placeholder="Amount" min="1" required>
+        <button class="btn">Add payment</button>
+    </form>
+</div>
+{% endif %}
+
+<div class="panel">
+    <div class="panel-head">
+        <h3>Fee list</h3>
+        <input class="table-search" data-table="feeTable" placeholder="Search student...">
+    </div>
+    <div class="table-wrap">
+        <table id="feeTable">
+            <thead><tr><th>Roll No</th><th>Name</th><th>Total</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for f in fees %}
+                <tr>
+                    <td>{{ f.roll_no }}</td>
+                    <td>{{ f.name }}</td>
+                    <td>Rs. {{ "%.0f"|format(f.total_amount) }}</td>
+                    <td>Rs. {{ "%.0f"|format(f.paid_amount) }}</td>
+                    <td>Rs. {{ "%.0f"|format(f.total_amount - f.paid_amount) }}</td>
+                    <td>
+                        {% if f.paid_amount >= f.total_amount %}
+                        <span class="badge present">Paid</span>
+                        {% else %}
+                        <span class="badge absent">Pending</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Notices</h2>
+
+{% if session.role == 'admin' %}
+<div class="panel">
+    <h3>Post a notice</h3>
+    <form method="post" class="form-row">
+        <input type="text" name="title" placeholder="Notice title" required>
+        <input type="text" name="message" placeholder="Notice message" required>
+        <button class="btn">Post notice</button>
+    </form>
+</div>
+{% endif %}
+
+{% for n in notices %}
+<div class="notice">
+    <div class="notice-head">
+        <h4>{{ n.title }}</h4>
+        <span class="muted">{{ n.posted_on.strftime('%d-%m-%Y') }}</span>
+    </div>
+    <p>{{ n.message }}</p>
+    {% if session.role == 'admin' %}
+    <a class="btn small danger delete-link" href="{{ url_for('notice_delete', nid=n.id) }}">Delete</a>
+    {% endif %}
+</div>
+{% else %}
+<div class="panel"><p>No notices yet.</p></div>
+{% endfor %}
+{% endblock %}

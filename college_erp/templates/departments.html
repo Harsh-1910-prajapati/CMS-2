@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Departments</h2>
+
+{% if session.role == 'admin' %}
+<div class="panel">
+    <h3>{{ 'Edit department' if edit_dept else 'Add department' }}</h3>
+    <form method="post" class="form-row"
+          action="{{ url_for('department_edit', did=edit_dept.id) if edit_dept else url_for('department_add') }}">
+        <input type="text" name="name" placeholder="Department name" required value="{{ edit_dept.name if edit_dept else '' }}">
+        <input type="text" name="code" placeholder="Code" value="{{ edit_dept.code if edit_dept else '' }}">
+        <input type="text" name="hod" placeholder="HOD name" value="{{ edit_dept.hod if edit_dept else '' }}">
+        <button class="btn" type="submit">Save</button>
+        {% if edit_dept %}<a class="btn light" href="{{ url_for('departments') }}">Cancel</a>{% endif %}
+    </form>
+</div>
+{% endif %}
+
+<div class="panel">
+    <div class="panel-head">
+        <h3>Department list</h3>
+        <input class="table-search" data-table="deptTable" placeholder="Search department...">
+    </div>
+    <div class="table-wrap">
+        <table id="deptTable">
+            <thead>
+                <tr><th>Code</th><th>Department</th><th>HOD</th>{% if session.role == 'admin' %}<th>Action</th>{% endif %}</tr>
+            </thead>
+            <tbody>
+                {% for d in depts %}
+                <tr>
+                    <td>{{ d.code }}</td>
+                    <td>{{ d.name }}</td>
+                    <td>{{ d.hod }}</td>
+                    {% if session.role == 'admin' %}
+                    <td class="actions">
+                        <a class="btn small" href="{{ url_for('department_edit', did=d.id) }}">Edit</a>
+                        <a class="btn small danger delete-link" href="{{ url_for('department_delete', did=d.id) }}">Delete</a>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

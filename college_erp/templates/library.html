@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Library</h2>
+
+{% if session.role == 'admin' %}
+<div class="panel">
+    <h3>Add a book</h3>
+    <form method="post" action="{{ url_for('book_add') }}" class="form-row">
+        <input type="text" name="title" placeholder="Book title" required>
+        <input type="text" name="author" placeholder="Author" required>
+        <input type="text" name="isbn" placeholder="ISBN">
+        <input type="number" name="total_copies" placeholder="Copies" min="1" value="1" required>
+        <button class="btn">Add book</button>
+    </form>
+</div>
+
+<div class="panel">
+    <h3>Issue a book</h3>
+    <form method="post" action="{{ url_for('book_issue') }}" class="form-row">
+        <select name="student_id" required>
+            {% for s in students %}<option value="{{ s.id }}">{{ s.roll_no }} - {{ s.name }}</option>{% endfor %}
+        </select>
+        <select name="book_id" required>
+            {% for b in books %}<option value="{{ b.id }}">{{ b.title }} ({{ b.available }} left)</option>{% endfor %}
+        </select>
+        <button class="btn">Issue book</button>
+    </form>
+</div>
+{% endif %}
+
+<div class="panel">
+    <div class="panel-head">
+        <h3>Books</h3>
+        <input class="table-search" data-table="bookTable" placeholder="Search book...">
+    </div>
+    <div class="table-wrap">
+        <table id="bookTable">
+            <thead><tr><th>Title</th><th>Author</th><th>ISBN</th><th>Total</th><th>Available</th></tr></thead>
+            <tbody>
+                {% for b in books %}
+                <tr>
+                    <td>{{ b.title }}</td>
+                    <td>{{ b.author }}</td>
+                    <td>{{ b.isbn }}</td>
+                    <td>{{ b.total_copies }}</td>
+                    <td>{{ b.available }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>{{ 'My issued books' if session.role == 'student' else 'Issued books' }}</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Book</th>{% if session.role != 'student' %}<th>Student</th>{% endif %}<th>Issue date</th><th>Return date</th><th>Status</th>{% if session.role == 'admin' %}<th>Action</th>{% endif %}</tr></thead>
+            <tbody>
+                {% for i in issued %}
+                <tr>
+                    <td>{{ i.title }}</td>
+                    {% if session.role != 'student' %}<td>{{ i.roll_no }} - {{ i.student_name }}</td>{% endif %}
+                    <td>{{ i.issue_date.strftime('%d-%m-%Y') }}</td>
+                    <td>{{ i.return_date.strftime('%d-%m-%Y') if i.return_date else '-' }}</td>
+                    <td><span class="badge {{ 'present' if i.status == 'returned' else 'late' }}">{{ i.status }}</span></td>
+                    {% if session.role == 'admin' %}
+                    <td class="actions">
+                        {% if i.status == 'issued' %}<a class="btn small" href="{{ url_for('book_return', iid=i.id) }}">Return</a>{% endif %}
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
